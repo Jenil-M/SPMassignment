@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} Flight</h3>
+<form method="post">
+  <div class="mb-3"><label>Flight Number</label><input name="flight_number" class="form-control" value="{{ flight.flight_number if flight }}"></div>
+  <div class="mb-3"><label>Origin</label><input name="origin" class="form-control" value="{{ flight.origin if flight }}"></div>
+  <div class="mb-3"><label>Destination</label><input name="destination" class="form-control" value="{{ flight.destination if flight }}"></div>
+  <div class="mb-3"><label>Departure Time</label><input name="departure_time" class="form-control" value="{{ flight.departure_time if flight }}"></div>
+  <div class="mb-3"><label>Arrival Time</label><input name="arrival_time" class="form-control" value="{{ flight.arrival_time if flight }}"></div>
+  <div class="mb-3"><label>Capacity</label><input name="capacity" class="form-control" value="{{ flight.capacity if flight }}"></div>
+  <button class="btn btn-primary">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}

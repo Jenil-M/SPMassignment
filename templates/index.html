@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-header">Flights <a class="btn btn-sm btn-success float-end" href="{{ url_for('new_flight') }}">+ New</a></div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for f in flights %}
+            <li class="list-group-item">
+              <strong>{{ f.flight_number }}</strong> — {{ f.origin }} → {{ f.destination }}
+              <div class="float-end">
+                <a href="{{ url_for('flight_details', id=f.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                <a href="{{ url_for('edit_flight', id=f.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form method="post" action="{{ url_for('delete_flight', id=f.id) }}" style="display:inline">
+                  <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete flight?')">Del</button>
+                </form>
+              </div>
+            </li>
+          {% else %}<li class="list-group-item">No flights yet</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Passengers <a class="btn btn-sm btn-success float-end" href="{{ url_for('new_passenger') }}">+ New</a></div>
+      <ul class="list-group list-group-flush">
+        {% for p in passengers %}
+          <li class="list-group-item">
+            {{ p.name }} ({{ p.passport }})
+            <div class="float-end">
+              <a href="{{ url_for('passenger_details', id=p.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+              <a href="{{ url_for('edit_passenger', id=p.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <form method="post" action="{{ url_for('delete_passenger', id=p.id) }}" style="display:inline">
+                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove passenger?')">Del</button>
+              </form>
+            </div>
+          </li>
+        {% else %}<li class="list-group-item">No passengers yet</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">Bookings <a class="btn btn-sm btn-success float-end" href="{{ url_for('new_booking') }}">+ New</a></div>
+      <div class="card-body">
+        <table class="table table-sm">
+          <thead><tr><th>ID</th><th>Passenger</th><th>Flight</th><th>Seat</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for b in bookings %}
+              <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.passenger.name }}</td>
+                <td>{{ b.flight.flight_number }} ({{ b.flight.origin }}→{{ b.flight.destination }})</td>
+                <td>{{ b.seat or '-' }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_booking', id=b.id) }}">Edit</a>
+                  <form method="post" action="{{ url_for('delete_booking', id=b.id) }}" style="display:inline">
+                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete booking?')">Del</button>
+                  </form>
+                  <form method="post" action="{{ url_for('duplicate_booking', id=b.id) }}" style="display:inline">
+                    <button class="btn btn-sm btn-outline-warning">Duplicate</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}<tr><td colspan="6">No bookings yet</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

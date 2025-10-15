@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} Passenger</h3>
+<form method="post">
+  <div class="mb-3"><label>Name</label><input name="name" class="form-control" value="{{ passenger.name if passenger }}"></div>
+  <div class="mb-3"><label>Passport</label><input name="passport" class="form-control" value="{{ passenger.passport if passenger }}"></div>
+  <div class="mb-3"><label>Contact</label><input name="contact" class="form-control" value="{{ passenger.contact if passenger }}"></div>
+  <button class="btn btn-primary">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ passenger.name }}</h3>
+<ul class="list-group">
+  <li class="list-group-item"><strong>Passport:</strong> {{ passenger.passport }}</li>
+  <li class="list-group-item"><strong>Contact:</strong> {{ passenger.contact }}</li>
+  <li class="list-group-item"><strong>Bookings:</strong>
+    <ul>
+      {% for b in passenger.bookings %}
+        <li>{{ b.flight.flight_number }} - Seat: {{ b.seat or '-' }} - Status: {{ b.status }}</li>
+      {% else %}<li>No bookings</li>{% endfor %}
+    </ul>
+  </li>
+</ul>
+<a class="btn btn-secondary mt-3" href="{{ url_for('index') }}">Back</a>
+{% endblock %}

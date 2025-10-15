@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Flight {{ flight.flight_number }}</h3>
+<ul class="list-group">
+  <li class="list-group-item"><strong>Route:</strong> {{ flight.origin }} → {{ flight.destination }}</li>
+  <li class="list-group-item"><strong>Departure:</strong> {{ flight.departure_time }}</li>
+  <li class="list-group-item"><strong>Arrival:</strong> {{ flight.arrival_time }}</li>
+  <li class="list-group-item"><strong>Capacity:</strong> {{ flight.capacity }}</li>
+</ul>
+<a class="btn btn-secondary mt-3" href="{{ url_for('index') }}">Back</a>
+{% endblock %}

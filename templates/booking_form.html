@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ action }} Booking</h3>
+<form method="post">
+  <div class="mb-3">
+    <label>Passenger</label>
+    <select name="passenger_id" class="form-select">
+      {% for p in passengers %}<option value="{{ p.id }}" {% if booking and booking.passenger_id==p.id %}selected{% endif %}>{{ p.name }} ({{ p.passport }})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Flight</label>
+    <select name="flight_id" class="form-select">
+      {% for f in flights %}<option value="{{ f.id }}" {% if booking and booking.flight_id==f.id %}selected{% endif %}>{{ f.flight_number }} - {{ f.origin }}→{{ f.destination }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3"><label>Seat</label><input name="seat" class="form-control" value="{{ booking.seat if booking }}"></div>
+  <div class="mb-3"><label>Status</label><input name="status" class="form-control" value="{{ booking.status if booking }}"></div>
+  <button class="btn btn-primary">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}
