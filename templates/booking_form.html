@@ -14,6 +14,27 @@
       {% for f in flights %}<option value="{{ f.id }}" {% if booking and booking.flight_id==f.id %}selected{% endif %}>{{ f.flight_number }} - {{ f.origin }}→{{ f.destination }}</option>{% endfor %}
     </select>
   </div>
+
+
+
+  <div class="mb-3">
+  <label>Ticket Class</label>
+  <select name="ticket_class" class="form-control">
+    <option value="Economy" {% if booking and booking.ticket_class == 'Economy' %}selected{% endif %}>Economy</option>
+    <option value="Business" {% if booking and booking.ticket_class == 'Business' %}selected{% endif %}>Business</option>
+    <option value="First Class" {% if booking and booking.ticket_class == 'First Class' %}selected{% endif %}>First Class</option>
+  </select>
+</div>
+
+
+
+
+
+
+
+
+
+
   <div class="mb-3"><label>Seat</label><input name="seat" class="form-control" value="{{ booking.seat if booking }}"></div>
   <div class="mb-3"><label>Status</label><input name="status" class="form-control" value="{{ booking.status if booking }}"></div>
   <button class="btn btn-primary">{{ action }}</button>
